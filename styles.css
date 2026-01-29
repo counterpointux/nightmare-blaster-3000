@@ -1,0 +1,730 @@
+/*
+  ╔═══════════════════════════════════════════════════════════════╗
+  ║  NIGHTMARE BLASTER 3000 - The Most Serious CSS Ever Written   ║
+  ║  (Spoiler: It's not serious at all)                          ║
+  ╚═══════════════════════════════════════════════════════════════╝
+*/
+
+/* === COSMIC RESET === */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* === ROOT VARIABLES (The Secret Sauce) === */
+:root {
+    /* Rainbow colors because we're FABULOUS */
+    --pink-of-power: #ff6b9d;
+    --purple-of-dreams: #c44dff;
+    --blue-of-calmness: #4dc3ff;
+    --green-of-giggles: #4dff88;
+    --yellow-of-joy: #ffeb3b;
+    --orange-of-awesome: #ff9f43;
+
+    /* Background gradient that screams "I'M FUN!" */
+    --bg-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+
+    /* Shadows that make things POP */
+    --silly-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    --button-shadow: 0 8px 0 #9b2c6d;
+
+    /* The legendary Comic Neue - Comic Sans' cooler cousin */
+    --silly-font: 'Comic Neue', cursive;
+    --title-font: 'Bangers', cursive;
+}
+
+/* === BODY OF SILLINESS === */
+body {
+    font-family: var(--silly-font);
+    background: var(--bg-gradient);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* === SPARKLE CONTAINER (For maximum sparkle) === */
+.sparkle-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1000;
+    overflow: hidden;
+}
+
+.sparkle {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: var(--yellow-of-joy);
+    border-radius: 50%;
+    animation: sparkle-fall 1s ease-out forwards;
+}
+
+@keyframes sparkle-fall {
+    0% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(0) rotate(360deg) translateY(100px);
+    }
+}
+
+/* === MAIN ARENA === */
+.nightmare-arena {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+/* === SILLY HEADER === */
+.silly-header {
+    text-align: center;
+    padding: 30px 0;
+}
+
+.wobble-title {
+    animation: wobble 2s ease-in-out infinite;
+}
+
+@keyframes wobble {
+    0%, 100% { transform: rotate(-2deg); }
+    50% { transform: rotate(2deg); }
+}
+
+.rainbow-text {
+    font-family: var(--title-font);
+    font-size: clamp(2.5rem, 8vw, 4.5rem);
+    background: linear-gradient(
+        90deg,
+        #ff6b6b,
+        #feca57,
+        #48dbfb,
+        #ff9ff3,
+        #54a0ff,
+        #5f27cd
+    );
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: rainbow-shift 3s linear infinite;
+    text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.1);
+    display: block;
+}
+
+@keyframes rainbow-shift {
+    0% { background-position: 0% center; }
+    100% { background-position: 200% center; }
+}
+
+.title-3000 {
+    font-family: var(--title-font);
+    font-size: clamp(1.5rem, 5vw, 2.5rem);
+    color: var(--yellow-of-joy);
+    text-shadow:
+        2px 2px 0 #ff6b6b,
+        4px 4px 0 #feca57,
+        6px 6px 0 rgba(0, 0, 0, 0.2);
+    display: block;
+    animation: pulse 1s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.tagline {
+    font-size: 1.3rem;
+    color: white;
+    margin-top: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* === BLAST ZONE === */
+.blast-zone {
+    background: white;
+    border-radius: 30px;
+    padding: 30px;
+    box-shadow: var(--silly-shadow);
+    margin-bottom: 30px;
+    border: 4px dashed var(--pink-of-power);
+    position: relative;
+    overflow: hidden;
+}
+
+.blast-zone::before {
+    content: '👻';
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    font-size: 2rem;
+    animation: ghost-float 3s ease-in-out infinite;
+}
+
+@keyframes ghost-float {
+    0%, 100% { transform: translateY(0) rotate(-10deg); }
+    50% { transform: translateY(-15px) rotate(10deg); }
+}
+
+.input-label {
+    display: block;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.nightmare-textarea {
+    width: 100%;
+    padding: 20px;
+    font-family: var(--silly-font);
+    font-size: 1.1rem;
+    border: 3px solid var(--purple-of-dreams);
+    border-radius: 15px;
+    resize: vertical;
+    transition: all 0.3s ease;
+    background: linear-gradient(135deg, #fff 0%, #f0f0ff 100%);
+}
+
+.nightmare-textarea:focus {
+    outline: none;
+    border-color: var(--pink-of-power);
+    box-shadow: 0 0 20px rgba(255, 107, 157, 0.4);
+    transform: scale(1.02);
+}
+
+.nightmare-textarea::placeholder {
+    color: #aaa;
+    font-style: italic;
+}
+
+/* === STRENGTH METER === */
+.strength-meter-container {
+    margin: 25px 0;
+}
+
+.meter-label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.strength-meter {
+    height: 35px;
+    background: #eee;
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    border: 3px solid #ddd;
+}
+
+.strength-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--green-of-giggles), var(--yellow-of-joy), var(--orange-of-awesome), #ff6b6b);
+    border-radius: 20px;
+    transition: width 0.5s ease, background 0.3s ease;
+    position: relative;
+}
+
+.strength-fill::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.4) 50%,
+        transparent 100%
+    );
+    animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+.strength-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-weight: bold;
+    color: #333;
+    text-shadow: 1px 1px 2px white;
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+/* === THE LEGENDARY BLAST BUTTON === */
+.blast-button {
+    width: 100%;
+    padding: 25px 40px;
+    margin-top: 20px;
+    font-family: var(--title-font);
+    font-size: 2rem;
+    color: white;
+    background: linear-gradient(180deg, #ff6b9d 0%, #c44dff 100%);
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    box-shadow: var(--button-shadow);
+    transition: all 0.1s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.blast-button:hover:not(:disabled) {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 0 #9b2c6d;
+}
+
+.blast-button:active:not(:disabled) {
+    transform: translateY(4px);
+    box-shadow: 0 4px 0 #9b2c6d;
+}
+
+.blast-button:disabled {
+    background: #ccc;
+    box-shadow: 0 8px 0 #999;
+    cursor: not-allowed;
+}
+
+.blast-button:disabled .button-text {
+    opacity: 0.7;
+}
+
+.button-text {
+    display: block;
+}
+
+.button-subtext {
+    display: block;
+    font-family: var(--silly-font);
+    font-size: 1rem;
+    opacity: 0.9;
+}
+
+/* Button explosion effect */
+.blast-button.blasting {
+    animation: button-blast 0.5s ease-out;
+}
+
+@keyframes button-blast {
+    0% { transform: scale(1); }
+    25% { transform: scale(1.1) rotate(-5deg); }
+    50% { transform: scale(0.95) rotate(5deg); }
+    75% { transform: scale(1.05) rotate(-2deg); }
+    100% { transform: scale(1) rotate(0deg); }
+}
+
+/* === MEME ZONE === */
+.meme-zone {
+    text-align: center;
+    padding: 20px;
+}
+
+.meme-container {
+    background: white;
+    border-radius: 30px;
+    padding: 30px;
+    box-shadow: var(--silly-shadow);
+    margin-bottom: 20px;
+    display: none;
+    border: 4px solid var(--yellow-of-joy);
+}
+
+.meme-container.visible {
+    display: block;
+    animation: meme-entrance 0.6s ease-out;
+}
+
+@keyframes meme-entrance {
+    0% {
+        opacity: 0;
+        transform: scale(0.3) rotate(-20deg);
+    }
+    50% {
+        transform: scale(1.1) rotate(5deg);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+/* Different blast mode animations */
+.meme-container.explosion {
+    animation: explosion-entrance 0.8s ease-out;
+}
+
+@keyframes explosion-entrance {
+    0% {
+        opacity: 0;
+        transform: scale(3);
+        filter: brightness(3);
+    }
+    50% {
+        filter: brightness(1.5);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+        filter: brightness(1);
+    }
+}
+
+.meme-container.rainbow {
+    animation: rainbow-entrance 1s ease-out;
+}
+
+@keyframes rainbow-entrance {
+    0% {
+        opacity: 0;
+        transform: translateY(-100vh) rotate(720deg);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) rotate(0deg);
+    }
+}
+
+.meme-container.unicorn {
+    animation: unicorn-entrance 1.2s ease-out;
+}
+
+@keyframes unicorn-entrance {
+    0% {
+        opacity: 0;
+        transform: scale(0) rotate(0deg);
+        filter: hue-rotate(0deg);
+    }
+    50% {
+        filter: hue-rotate(180deg);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(360deg);
+        filter: hue-rotate(360deg);
+    }
+}
+
+.meme-container.cats {
+    animation: cats-entrance 0.6s ease-out;
+}
+
+@keyframes cats-entrance {
+    0%, 20%, 40%, 60%, 80% {
+        transform: translateX(-10px);
+    }
+    10%, 30%, 50%, 70%, 90% {
+        transform: translateX(10px);
+    }
+    100% {
+        transform: translateX(0);
+    }
+}
+
+.meme-image {
+    max-width: 100%;
+    max-height: 400px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+}
+
+.meme-caption {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #333;
+    margin-top: 20px;
+    padding: 15px;
+    background: linear-gradient(135deg, var(--yellow-of-joy) 0%, var(--orange-of-awesome) 100%);
+    border-radius: 15px;
+    animation: bounce-text 0.5s ease-out;
+}
+
+@keyframes bounce-text {
+    0% { transform: scale(0); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+/* === TRANSFORMATION MESSAGE === */
+.transformation-message {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: white;
+    text-shadow:
+        2px 2px 0 var(--pink-of-power),
+        4px 4px 0 var(--purple-of-dreams);
+    margin: 20px 0;
+    min-height: 60px;
+    animation: message-wiggle 0.5s ease-out;
+}
+
+@keyframes message-wiggle {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-5deg); }
+    75% { transform: rotate(5deg); }
+}
+
+/* === MORE MEMES BUTTON === */
+.more-memes-button {
+    padding: 15px 40px;
+    font-family: var(--title-font);
+    font-size: 1.5rem;
+    color: white;
+    background: linear-gradient(180deg, var(--blue-of-calmness) 0%, var(--purple-of-dreams) 100%);
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #3498db;
+    transition: all 0.1s ease;
+    margin-bottom: 20px;
+}
+
+.more-memes-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 0 #3498db;
+}
+
+.more-memes-button:active {
+    transform: translateY(3px);
+    box-shadow: 0 3px 0 #3498db;
+}
+
+/* === BLAST MODES === */
+.blast-modes {
+    margin-top: 30px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+}
+
+.modes-label {
+    color: white;
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.mode-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.mode-btn {
+    padding: 12px 20px;
+    font-family: var(--silly-font);
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #333;
+    background: white;
+    border: 3px solid #ddd;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.mode-btn:hover {
+    transform: scale(1.05);
+    border-color: var(--pink-of-power);
+}
+
+.mode-btn.active {
+    background: var(--yellow-of-joy);
+    border-color: var(--orange-of-awesome);
+    transform: scale(1.1);
+}
+
+/* === HALL OF SHAME === */
+.hall-of-shame {
+    background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+    border-radius: 30px;
+    padding: 30px;
+    margin-top: 30px;
+    box-shadow: var(--silly-shadow);
+}
+
+.shame-title {
+    font-family: var(--title-font);
+    font-size: 2rem;
+    color: var(--yellow-of-joy);
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.shame-subtitle {
+    color: #bdc3c7;
+    text-align: center;
+    margin-bottom: 20px;
+    font-style: italic;
+}
+
+.shame-list {
+    display: grid;
+    gap: 15px;
+}
+
+.shame-item {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 20px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    animation: shame-slide 0.5s ease-out;
+}
+
+@keyframes shame-slide {
+    0% {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.shame-nightmare {
+    flex: 1;
+    color: #e74c3c;
+    text-decoration: line-through;
+    font-style: italic;
+}
+
+.shame-arrow {
+    font-size: 1.5rem;
+}
+
+.shame-transformation {
+    flex: 1;
+    color: var(--green-of-giggles);
+    font-weight: bold;
+}
+
+/* === SILLY FOOTER === */
+.silly-footer {
+    text-align: center;
+    padding: 30px;
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.silly-footer p {
+    margin: 5px 0;
+    font-size: 0.9rem;
+}
+
+/* === CONFETTI ANIMATION === */
+.confetti {
+    position: fixed;
+    width: 15px;
+    height: 15px;
+    pointer-events: none;
+    z-index: 1001;
+    animation: confetti-fall 3s ease-out forwards;
+}
+
+@keyframes confetti-fall {
+    0% {
+        opacity: 1;
+        transform: translateY(0) rotate(0deg);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(100vh) rotate(720deg);
+    }
+}
+
+/* === FLOATING EMOJIS === */
+.floating-emoji {
+    position: fixed;
+    font-size: 3rem;
+    pointer-events: none;
+    z-index: 1000;
+    animation: float-up 2s ease-out forwards;
+}
+
+@keyframes float-up {
+    0% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-200px) scale(1.5);
+    }
+}
+
+/* === SCREEN SHAKE FOR EXPLOSIONS === */
+.screen-shake {
+    animation: shake 0.5s ease-out;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    10%, 30%, 50%, 70%, 90% { transform: translateX(-10px); }
+    20%, 40%, 60%, 80% { transform: translateX(10px); }
+}
+
+/* === RESPONSIVE DESIGN === */
+@media (max-width: 600px) {
+    .nightmare-arena {
+        padding: 15px;
+    }
+
+    .rainbow-text {
+        font-size: 2.5rem;
+    }
+
+    .title-3000 {
+        font-size: 1.5rem;
+    }
+
+    .blast-button {
+        font-size: 1.5rem;
+        padding: 20px 30px;
+    }
+
+    .meme-caption {
+        font-size: 1.2rem;
+    }
+
+    .transformation-message {
+        font-size: 1.3rem;
+    }
+
+    .mode-btn {
+        font-size: 0.9rem;
+        padding: 10px 15px;
+    }
+}
+
+/* === EASTER EGG: KONAMI CODE ACTIVATED === */
+.disco-mode {
+    animation: disco 0.5s infinite;
+}
+
+@keyframes disco {
+    0% { filter: hue-rotate(0deg); }
+    100% { filter: hue-rotate(360deg); }
+}

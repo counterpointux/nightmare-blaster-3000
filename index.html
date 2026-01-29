@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌙 Nightmare Blaster 3000 - Pew Pew! 🔫</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Google Fonts - Because Comic Sans wasn't silly enough -->
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- The magical nightmare-destroying arena -->
+    <div class="sparkle-container" id="sparkleContainer"></div>
+
+    <main class="nightmare-arena">
+        <!-- Header of DOOM (for nightmares) -->
+        <header class="silly-header">
+            <h1 class="wobble-title">
+                <span class="rainbow-text">Nightmare Blaster</span>
+                <span class="title-3000">3000</span>
+            </h1>
+            <p class="tagline">Where scary dreams go to become memes! 👻➡️😂</p>
+        </header>
+
+        <!-- The Nightmare Annihilation Station -->
+        <section class="blast-zone">
+            <div class="input-container">
+                <label for="nightmareInput" class="input-label">
+                    🌙 Tell us your nightmare (we promise not to laugh... okay maybe a little):
+                </label>
+                <textarea
+                    id="nightmareInput"
+                    class="nightmare-textarea"
+                    placeholder="I dreamed I was being chased by a giant talking pickle..."
+                    rows="3"
+                ></textarea>
+
+                <!-- The Nightmare Strength Meter of Scientific Accuracy™ -->
+                <div class="strength-meter-container">
+                    <label class="meter-label">Nightmare Spookiness Level:</label>
+                    <div class="strength-meter">
+                        <div class="strength-fill" id="strengthFill"></div>
+                        <span class="strength-text" id="strengthText">Waiting for nightmare...</span>
+                    </div>
+                </div>
+
+                <!-- THE BIG BEAUTIFUL BLAST BUTTON -->
+                <button id="blastButton" class="blast-button" disabled>
+                    <span class="button-text">💥 BLAST IT AWAY! 💥</span>
+                    <span class="button-subtext">( pew pew pew )</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Meme Display Zone - Where the magic happens -->
+        <section class="meme-zone" id="memeZone">
+            <div class="meme-container" id="memeContainer">
+                <!-- Memes will be injected here by our highly sophisticated AI (just kidding, it's Math.random) -->
+            </div>
+
+            <!-- Silly transformation message -->
+            <div class="transformation-message" id="transformationMessage"></div>
+
+            <!-- More memes button -->
+            <button id="moreMemes" class="more-memes-button" style="display: none;">
+                🎲 Another Meme Please! 🎲
+            </button>
+
+            <!-- Blast mode selector -->
+            <div class="blast-modes" id="blastModes" style="display: none;">
+                <p class="modes-label">Choose your blast style:</p>
+                <div class="mode-buttons">
+                    <button class="mode-btn active" data-mode="explosion">💥 Explosion</button>
+                    <button class="mode-btn" data-mode="rainbow">🌈 Rainbow</button>
+                    <button class="mode-btn" data-mode="unicorn">🦄 Unicorn</button>
+                    <button class="mode-btn" data-mode="cats">🐱 Cat Attack</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Nightmare Hall of Shame -->
+        <section class="hall-of-shame" id="hallOfShame" style="display: none;">
+            <h2 class="shame-title">🏆 Nightmare Hall of Shame 🏆</h2>
+            <p class="shame-subtitle">Previously defeated nightmares (RIP scary dreams)</p>
+            <div class="shame-list" id="shameList"></div>
+        </section>
+
+        <!-- Footer with important legal disclaimers (not really) -->
+        <footer class="silly-footer">
+            <p>⚠️ Warning: Side effects may include uncontrollable giggling</p>
+            <p>Made with 🌈 and questionable coding decisions</p>
+        </footer>
+    </main>
+
+    <!-- Audio elements for maximum silliness -->
+    <audio id="blastSound" preload="auto">
+        <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdH2Onp2ckYN0ZFtjcH+LmJyZko2Ff3h4fYGEhIWFhIJ/fHt7fH1+f4CBgoODg4KBgH9+fn5/gIGBgoKCgYGAgH9/f4CAgYGBgYGBgYCAgICAgICAgICAgICAgA==" type="audio/wav">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
